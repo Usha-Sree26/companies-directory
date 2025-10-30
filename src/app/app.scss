@@ -1,0 +1,31 @@
+/* Global app styles */
+:root{
+	--bg: #f5f7fb;
+	--card: #ffffff;
+	--muted: #6b7280;
+}
+
+html,body {
+	height: 100%;
+	margin: 0;
+	font-family: "Segoe UI", Roboto, Arial, sans-serif;
+	background: var(--bg);
+	color: #111827;
+}
+
+.container {
+	max-width: 1200px;
+	margin: 28px auto;
+	padding: 18px;
+	background: transparent;
+}
+
+h1 {
+	margin: 0 0 18px 0;
+	text-align: center;
+	font-size: 28px;
+	color: #0f172a;
+}
+
+/* small utility */
+.text-muted { color: var(--muted); }

@@ -1,0 +1,74 @@
+<div class="company-list">
+	<div *ngIf="loading()" class="loading">Loading companies...</div>
+	<div *ngIf="error()" class="error">Error: {{ error() }}</div>
+
+	<div *ngIf="!loading() && !error()">
+		<div class="filters">
+			<input
+				type="text"
+				placeholder="Search by name, location, industry"
+				[ngModel]="search()"
+				(ngModelChange)="search.set($event)"
+			/>
+
+			<select [ngModel]="locationFilter()" (ngModelChange)="locationFilter.set($event)">
+				<option value="">All locations</option>
+				<option *ngFor="let loc of uniqueLocations()" [value]="loc">{{ loc }}</option>
+			</select>
+
+			<select [ngModel]="industryFilter()" (ngModelChange)="industryFilter.set($event)">
+				<option value="">All industries</option>
+				<option *ngFor="let ind of uniqueIndustries()" [value]="ind">{{ ind }}</option>
+			</select>
+
+			<button (click)="resetFilters()">Reset</button>
+
+			<div class="sort">
+				<label>Sort:</label>
+				<button (click)="setSortAsc(true)">A - Z</button>
+				<button (click)="setSortAsc(false)">Z - A</button>
+			</div>
+		</div>
+
+			<div *ngIf="filtered().length === 0" class="no-results">No companies match the filters.</div>
+
+			<table *ngIf="filtered().length > 0" class="companies-table">
+			<thead>
+				<tr>
+					<th (click)="setSortAsc(!sortAsc())">Name</th>
+					<th>Location</th>
+					<th>Industry</th>
+					<th>Employees</th>
+					<th>Website</th>
+				</tr>
+			</thead>
+			<tbody>
+					<tr *ngFor="let c of paged()">
+					<td>{{ c.name }}</td>
+					<td>{{ c.location }}</td>
+					<td>{{ c.industry }}</td>
+					<td>{{ c.employees ?? '—' }}</td>
+					<td>
+						<a *ngIf="c.website" [href]="c.website" target="_blank" rel="noopener">Visit</a>
+						<span *ngIf="!c.website">—</span>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+
+			<!-- Pagination controls -->
+			<div class="pagination" *ngIf="totalPages() > 1">
+				<div class="summary">Showing
+					{{ ((currentPage()-1)*pageSize()+1) }} -
+					{{ Math.min(currentPage()*pageSize(), filtered().length) }} of {{ filtered().length }}
+				</div>
+				<button (click)="currentPage.set(currentPage()-1)" [disabled]="currentPage() === 1">Prev</button>
+
+				<button *ngFor="let p of pages()" (click)="currentPage.set(p)" [class.active]="p === currentPage()">
+					{{ p }}
+				</button>
+
+				<button (click)="currentPage.set(currentPage()+1)" [disabled]="currentPage() === totalPages()">Next</button>
+			</div>
+	</div>
+</div>
